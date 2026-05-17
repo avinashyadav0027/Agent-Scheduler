@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/avinashyadav/meesho/OrderService/order-server/src/main/java/com/meesho/orderservice/infra/config/**)",
+      "Read(//Users/avinashyadav/meesho/OrderService/order-server/src/main/java/com/meesho/orderservice/infra/config/redis/**)",
+      "Read(//Users/avinashyadav/meesho/OrderService/order-server/src/main/java/com/meesho/orderservice/application/dao/**)",
+      "Read(//Users/avinashyadav/meesho/OrderService/order-server/src/main/java/com/meesho/orderservice/infra/dao/**)",
+      "Read(//Users/avinashyadav/meesho/OrderService/order-server/src/main/java/com/meesho/orderservice/infra/redis/**)",
+      "Read(//Users/avinashyadav/meesho/OrderService/order-server/src/main/java/com/meesho/orderservice/application/constants/**)",
+      "Read(//Users/avinashyadav/meesho/OrderService/order-server/src/main/java/com/meesho/orderservice/infra/service/**)"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+services:
+  postgres:
+    build:
+      context: ./docker/postgres
+    container_name: agent_scheduler_pg
+    environment:
+      POSTGRES_DB: agent_scheduler
+      POSTGRES_USER: scheduler
+      POSTGRES_PASSWORD: scheduler_pwd
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_cron
+      - -c
+      - cron.database_name=agent_scheduler
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scheduler -d agent_scheduler"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-scheduler:
+    image: redis:7-alpine
+    container_name: agent_scheduler_redis_scheduler
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --maxmemory-policy
+      - noeviction
+      - --tcp-keepalive
+      - "60"
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_scheduler_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-broker:
+    image: redis:7-alpine
+    container_name: agent_scheduler_redis_broker
+    command:
+      - redis-server
+      - --maxmemory-policy
+      - noeviction
+      - --tcp-keepalive
+      - "60"
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_broker_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pg_data:
+  redis_scheduler_data:
+  redis_broker_data:
